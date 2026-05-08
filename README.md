@@ -12,29 +12,6 @@ SAGE integrates LLM-derived semantic information with collaborative signals. Key
 *   **Alignment-Based User Distillation:** Retrieves semantically similar users to enrich sparse user representations.
 *   **Dual-View Modeling:** Aligns Semantic (LLM) and Collaborative (ID-based) spaces.
 
-## 📂 Project Structure
-
-```
-SAGE/
-├── Clustering/          # Notebooks for clustering & Fuzzy Membership generation
-├── data/                # Data preprocessing and LLM embedding generation
-│   ├── beauty/          # Dataset specific folders
-│   ├── fashion/
-│   ├── yelp/
-│   └── data_process.py  # Main data processing script
-├── experiments_sage/    # Bash scripts to reproduce SAGE experiments
-├── experiments_LLM-ESR/ # Bash scripts to reproduce LLM-ESR experiments
-├── models/              # Model architectures
-│   ├── BaseModel.py
-│   ├── SASRec.py
-│   ├── Bert4Rec.py
-│   ├── GRU4Rec.py
-│   └── LLMESR.py        # Core SAGE implementation logic
-├── trainers/            # Training loops
-├── generators/          # Data loaders and generators
-├── utils/               # Helper functions (logging, early stopping)
-└── main.py              # Entry point for training and evaluation
-```
 
 ## 🚀 Data Preparation
 
