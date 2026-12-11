@@ -25,7 +25,7 @@ def parse_meta(path): # for Amazon
     g = gzip.open(path, 'rb')
     inter_list = []
     for l in tqdm(g):
-        inter_list.append(eval(l))
+        inter_list.append(json.loads(l))
 
     return inter_list
 
@@ -51,15 +51,15 @@ def Amazon(dataset_name, rating_score):
     '''
     datas = []
     # older Amazon
-    data_flie = './data/' + str(dataset_name) + '/raw/' + str(dataset_name) + '.json.gz'
+    data_flie = './data/' + str(dataset_name) + '/raw/' + str(dataset_name) + '.jsonl.gz'
     # latest Amazon
     # data_flie = '/home/hui_wang/data/new_Amazon/' + dataset_name + '.json.gz'
     for inter in parse(data_flie):
-        if float(inter['overall']) <= rating_score: # Remove scores below a certain value.
+        if float(inter['rating']) <= rating_score: # Remove scores below a certain value.
             continue
-        user = inter['reviewerID']
-        item = inter['asin']
-        time = inter['unixReviewTime']
+        user = inter['user_id']
+        item = inter['parent_asin']
+        time = inter['timestamp']
         datas.append((user, item, int(time)))
     return datas
 
@@ -84,7 +84,7 @@ def New_Amazon(dataset_name, rating_score):
     '''
     datas = []
     # older Amazon
-    data_flie = './data/' + str(dataset_name) + '/raw/' + str(dataset_name) + '.json.gz'
+    data_flie = './data/' + str(dataset_name) + '/raw/' + str(dataset_name) + '.jsonl.gz'
     # latest Amazon
     # data_flie = '/home/hui_wang/data/new_Amazon/' + dataset_name + '.json.gz'
     for inter in parse(data_flie):
@@ -122,12 +122,12 @@ def Amazon_meta(dataset_name, data_maps):
     --"categories": [["Sports & Outdoors", "Other Sports", "Dance"]]
     '''
     datas = {}
-    meta_flie = './data/' + str(dataset_name) + '/raw/meta_' + str(dataset_name) + '.json.gz'
+    meta_flie = './data/' + str(dataset_name) + '/raw/meta_' + str(dataset_name) + '.jsonl.gz'
     item_asins = list(data_maps['item2id'].keys())
     for info in tqdm(parse_meta(meta_flie)):
-        if info['asin'] not in item_asins:
+        if info['parent_asin'] not in item_asins:
             continue
-        datas[info['asin']] = info
+        datas[info['parent_asin']] = info
     return datas
 
 def Yelp(date_min, date_max, rating_score): # take out inters in [date_min, date_max] and the score < rating_score
@@ -582,6 +582,6 @@ amazon_datas = ['Beauty', 'Sports_and_Outdoors', 'Toys_and_Games']
 
 if __name__ == "__main__":
 
-    main('yelp', data_type='Yelp', user_core=3, item_core=3)
-    main("fashion", data_type="Amazon")
+    # main('yelp', data_type='Yelp', user_core=3, item_core=3)
+    # main("fashion", data_type="Amazon")
     main("beauty", data_type="Amazon", user_core=3, item_core=3)

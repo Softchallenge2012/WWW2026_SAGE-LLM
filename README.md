@@ -47,15 +47,10 @@ This step utilizes UMAP for reduction and HDBSCAN for density-based clustering t
 
 ## 🏃 Training & Evaluation
 
-Scripts to reproduce the experiments are located in `experiments_sage/`. We support three backbones: **SASRec**, **Bert4Rec**, and **GRU4Rec**.
-
-### Running a specific dataset 
+Scripts to reproduce the experiments are located in `next_item/`. 
 
 ```bash
-cd experiments_sage
-bash beauty.bash
-bash yelp.bash
-bash fashion.bash
+PYTHONPATH=./ python next_item/LLMGRU4Rec.py
 ```
 
 ### Key Hyperparameters

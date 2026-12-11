@@ -67,7 +67,12 @@ class SeqDatasetAllUser(SeqDataset):
         
         super().__init__(data, item_num, max_len, neg_num)
         self.sim_user_num = args.sim_user_num
-        self.sim_users = pickle.load(open(os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl"), "rb"))
+        sim_path = os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl")
+        if os.path.exists(sim_path):
+            self.sim_users = pickle.load(open(sim_path, "rb"))
+        else:
+            # Identity fallback keeps SeqDatasetAllUser usable before retrieval_users.ipynb is run.
+            self.sim_users = [[i] for i in range(len(data))]
         self.var_name = ["seq", "pos", "neg", "positions", "user_id", "sim_seq", "sim_positions"]
 
 
@@ -95,7 +100,7 @@ class SeqDatasetAllUser(SeqDataset):
             idx -= 1
             if idx == -1:
                 break
-        
+
         if len(inter) > self.max_len:
             mask_len = 0
             positions = list(range(1, self.max_len+1))
@@ -212,7 +217,12 @@ class Seq2SeqDatasetAllUser(Seq2SeqDataset):
 
         super().__init__(args, data, item_num, max_len, neg_num)
         self.sim_user_num = args.sim_user_num
-        self.sim_users = pickle.load(open(os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl"), "rb"))
+        sim_path = os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl")
+        if os.path.exists(sim_path):
+            self.sim_users = pickle.load(open(sim_path, "rb"))
+        else:
+            # Identity fallback keeps SeqDatasetAllUser usable before retrieval_users.ipynb is run.
+            self.sim_users = [[i] for i in range(len(data))]
         self.var_name = ["seq", "pos", "neg", "positions", "user_id", "sim_seq", "sim_positions"]
 
 
@@ -305,7 +315,12 @@ class BertRecTrainDatasetAllUser(Dataset):
         self.mask_prob = args.mask_prob
         self.sim_user_num = args.sim_user_num
         self.mask_token = item_num + 1
-        self.sim_users = pickle.load(open(os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl"), "rb"))
+        sim_path = os.path.join("./data/"+args.dataset+"/handled/", "sim_user_100.pkl")
+        if os.path.exists(sim_path):
+            self.sim_users = pickle.load(open(sim_path, "rb"))
+        else:
+            # Identity fallback keeps SeqDatasetAllUser usable before retrieval_users.ipynb is run.
+            self.sim_users = [[i] for i in range(len(data))]
         self.var_name = ["seq", "pos", "neg", "positions", "user_id", "sim_seq", "sim_positions"]
 
 

@@ -78,10 +78,16 @@ class DualLLMGRU4Rec(GRU4Rec):
             cross_id_seqs = id_seqs
             cross_llm_seqs = llm_seqs
 
-        id_log_feats = self.backbone(cross_id_seqs, log_seqs)
-        llm_log_feats = self.backbone(cross_llm_seqs, log_seqs)
+        id_log_feats = self.backbone(cross_id_seqs)
+        llm_log_feats = self.backbone(cross_llm_seqs)
 
-        log_feats = torch.cat([id_log_feats, llm_log_feats], dim=-1)
+        id_output, _ = id_log_feats if isinstance(id_log_feats, tuple) else (id_log_feats, None)
+        llm_output, _ = llm_log_feats if isinstance(llm_log_feats, tuple) else (llm_log_feats, None)
+
+        id_output *= (log_seqs != 0).unsqueeze(-1)
+        llm_output *= (log_seqs != 0).unsqueeze(-1)
+
+        log_feats = torch.cat([id_output, llm_output], dim=-1)
 
         return log_feats
     
@@ -171,7 +177,13 @@ class DualLLMSASRec(SASRec_seq):
         id_log_feats = self.backbone(cross_id_seqs, log_seqs)
         llm_log_feats = self.backbone(cross_llm_seqs, log_seqs)
 
-        log_feats = torch.cat([id_log_feats, llm_log_feats], dim=-1)
+        id_output, _ = id_log_feats if isinstance(id_log_feats, tuple) else (id_log_feats, None)
+        llm_output, _ = llm_log_feats if isinstance(llm_log_feats, tuple) else (llm_log_feats, None)
+
+        id_output *= (log_seqs != 0).unsqueeze(-1)
+        llm_output *= (log_seqs != 0).unsqueeze(-1)
+
+        log_feats = torch.cat([id_output, llm_output], dim=-1)
 
         return log_feats
     
@@ -259,6 +271,12 @@ class DualLLMBert4Rec(Bert4Rec):
         id_log_feats = self.backbone(cross_id_seqs, log_seqs)
         llm_log_feats = self.backbone(cross_llm_seqs, log_seqs)
 
-        log_feats = torch.cat([id_log_feats, llm_log_feats], dim=-1)
+        id_output, _ = id_log_feats if isinstance(id_log_feats, tuple) else (id_log_feats, None)
+        llm_output, _ = llm_log_feats if isinstance(llm_log_feats, tuple) else (llm_log_feats, None)
+
+        id_output *= (log_seqs != 0).unsqueeze(-1)
+        llm_output *= (log_seqs != 0).unsqueeze(-1)
+
+        log_feats = torch.cat([id_output, llm_output], dim=-1)
 
         return log_feats

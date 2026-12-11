@@ -1,0 +1,15 @@
+# macOS metadata
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Training artifacts
+saved/
+*.bin
+*.pt
+*.pkl
+
+# Large raw datasets
+*.jsonl.gz
